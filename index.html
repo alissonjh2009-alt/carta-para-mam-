@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para la Mejor Mamá del Mundo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" defer></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+    <div id="loader-screen" class="loader-container">
+        <div class="loader-content">
+            <h2 class="loader-title">Preparando un detalle muy especial para mamá...</h2>
+            <div class="loader-bar-container">
+                <div class="loader-bar"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="parallax-bg" id="parallax-bg"></div>
+    <div class="particles-container" id="particles-container"></div>
+
+    <div class="music-player">
+        <button id="music-toggle" class="btn-round" aria-label="Reproducir/Pausar Música">▶</button>
+        <audio id="bg-music" src="cancion.mpeg" loop></audio>
+    </div>
+
+    <section id="envelope-section" class="full-screen-center">
+        <div class="envelope-wrapper">
+            <p class="envelope-hint">🌸<br>Para la mejor mamá del mundo, abre tu pequeña sorpresa...</p>
+            <div class="envelope-container" id="envelope-container">
+                <div class="envelope-flap"></div>
+                <div class="envelope-body"></div>
+                <div class="envelope-letter" id="intro-letter">
+                    <p class="typewriter" id="typewriter-text-1"></p>
+                </div>
+            </div>
+            <button id="open-envelope-btn" class="btn-premium">Abrir regalo</button>
+        </div>
+    </section>
+
+    <main id="main-content" class="hidden">
+
+        <div class="scroll-arrow-container" id="scroll-arrow">
+            <p>Desliza hacia abajo, mamá</p>
+            <div class="arrow">↓</div>
+        </div>
+
+        <section id="small-things" class="section-padding content-section">
+            <h2 class="section-title">Gracias por las pequeñas cosas</h2>
+            <div class="cards-grid">
+                <div class="card reveal">
+                    <h3>Tu Paciencia</h3>
+                    <p>Por escucharme siempre, guiarme con calma y darme los mejores consejos del mundo.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>Tu Amor Incondicional</h3>
+                    <p>Por ser mi refugio seguro, creer en mí y apoyarme sin importar las circunstancias.</p>
+                </div>
+                <div class="card reveal">
+                    <h3>Tu Sonrisa</h3>
+                    <p>Porque ver tu alegría llena nuestra casa de luz y me recuerda lo afortunado que soy.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="gallery-section" class="section-padding content-section">
+            <h2 class="section-title">Nuestros Recuerdos Favoritos</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal"><img src="imagen 1.jpeg" alt="Recuerdo 1" class="lightbox-trigger"></div>
+                <div class="gallery-item reveal"><img src="imagen 2.jpeg" alt="Recuerdo 2" class="lightbox-trigger"></div>
+                <div class="gallery-item reveal"><img src="imagen 3.jpeg" alt="Recuerdo 3" class="lightbox-trigger"></div>
+                <div class="gallery-item reveal"><img src="imagen 4.jpeg" alt="Recuerdo 4" class="lightbox-trigger"></div>
+            </div>
+        </section>
+
+        <div id="lightbox" class="lightbox-modal">
+            <span class="lightbox-close">&times;</span>
+            <img class="lightbox-content" id="lightbox-img" alt="Ampliación">
+        </div>
+
+        <section id="interactive-section" class="section-padding content-section dual-grid">
+            <div class="jar-container reveal">
+                <h2 class="section-title-sub">Frasco de Notas para Mamá</h2>
+                <div class="jar">
+                    <div class="jar-lid"></div>
+                    <div class="jar-neck"></div>
+                    <div class="jar-body">
+                        <div id="jar-reason-text" class="jar-text">Haz clic abajo para extraer una nota especial...</div>
+                    </div>
+                </div>
+                <button id="draw-reason-btn" class="btn-premium">Sacar una nota</button>
+            </div>
+
+            <div class="secret-container reveal">
+                <h2 class="section-title-sub">¿Quieres saber un secreto?</h2>
+                <p>Presiona el botón para revelar una verdad absoluta que nunca debes olvidar.</p>
+                <button id="secret-btn" class="btn-premium">Presióname</button>
+            </div>
+        </section>
+
+        <section id="love-rain-section" class="section-padding content-section text-center">
+            <h2 class="section-title">Palabras con Cariño</h2>
+            <p class="interactive-p">
+                A veces la rutina no nos deja decir todo lo que sentimos. Haz clic en: 
+                <span class="hidden-word-trigger" data-msg="Gracias por enseñarme el valor de la honestidad y el esfuerzo.">enseñanzas</span>, 
+                <span class="hidden-word-trigger" data-msg="Prometo cuidarte y regalarte muchas alegrías siempre.">mi promesa</span> y 
+                <span class="hidden-word-trigger" data-msg="De todo el universo, no cambiaría por nada del mundo tenerte como madre.">afortunado</span>.
+            </p>
+            <button id="love-rain-btn" class="btn-premium btn-heart-rain">Llenar de flores 🌸</button>
+        </section>
+
+        <div id="secret-modal" class="modal">
+            <div class="modal-content glass">
+                <span class="modal-close" id="modal-close-btn">&times;</span>
+                <p id="modal-text"></p>
+            </div>
+        </div>
+
+        <section id="gifts-section" class="section-padding content-section">
+            <h2 class="section-title">Vales Especiales para Ti</h2>
+            <p class="text-center" style="margin-bottom: 2rem;">He preparado cuatro cupones digitales válidos por siempre. ¡Abre uno a uno!</p>
+            <div class="gifts-grid">
+                <div class="gift-box reveal" data-gift="¡Vale por un abrazo cuando te sientas agobiada! 🧸">
+                    <div class="gift-lid-box anim-1"></div>
+                    <div class="gift-body-box">🎁</div>
+                </div>
+                <div class="gift-box reveal" data-gift="¡Vale por ⁠un dia de descanso! ☕">
+                    <div class="gift-lid-box anim-2"></div>
+                    <div class="gift-body-box">🎁</div>
+                </div>
+                <div class="gift-box reveal" data-gift="¡Vale por una una salchichapapa! 🍽️">
+                    <div class="gift-lid-box anim-3"></div>
+                    <div class="gift-body-box">🎁</div>
+                </div>
+                <div class="gift-box reveal" data-gift="¡Vale por desahogarse y hablar conmigo cuando pase algo! 🌸">
+                    <div class="gift-lid-box anim-4"></div>
+                    <div class="gift-body-box">🎁</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="night-sky-section" class="content-section night-sky">
+            <h2 class="section-title" style="color: var(--color-beige); text-shadow: 0 0 10px rgba(255,255,255,0.3);">Cielo de Dedicatorias</h2>
+            <p class="text-center" style="color: var(--color-beige); opacity: 0.8; margin-bottom: 2rem;">Haz clic en las estrellas brillantes del cielo nocturno.</p>
+            <div class="sky-container" id="sky-container"></div>
+            <div id="sky-phrase" class="sky-phrase-display"></div>
+        </section>
+
+        <section id="timeline-section" class="section-padding content-section">
+            <h2 class="section-title">Nuestra Historia Juntos</h2>
+            <div class="timeline">
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content glass">
+                        <h3> El comienzo de mi historia ❤️
+<br>2007-2012
+                        </h3>
+                        <p>Desde que nací, los pronósticos no eran los mejores, pero Dios tenía un propósito para mi vida y nos bendijo. Tú nunca te rendiste. Sacrificaste parte de tu vida para que a mí nunca me faltara nada, y lo más bonito es que siempre lo hiciste con amor, sin esperar nada a cambio.
+
+Gracias por enseñarme que luchar por lo que uno quiere vale la pena, que el esfuerzo siempre tiene recompensa y que las cosas más importantes se hacen por amor.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content glass">
+                        <h3>Aprendiendo a caminar solo 📚 <br>2012–2015 </h3>
+                        <p>En esta etapa me enseñaste a ser autónomo e independiente. Nunca limitaste mis sueños; al contrario, apoyaste cada cosa que quería hacer.
+
+Gracias por creer en mí, en mis talentos y en mis habilidades incluso cuando yo todavía no las veía. Gracias por motivarme a seguir adelante y hacerme confiar en mí mismo. Esa confianza me ayudó a crecer no solo como estudiante, sino también como persona.
+</p>
+                    </div>
+                </div>
+                <div class="timeline-item left reveal">
+                    <div class="timeline-content glass">
+                        <h3>Las dificultades que nos hicieron más fuertes 🙏<br>
+                        2015–2020</h3>
+                        <p>Aunque llegaron momentos difíciles, tanto económicos como en otros aspectos de la vida, nunca dejaste que perdiéramos la esperanza.
+
+Me enseñaste que ser fuerte no significa nunca llorar; me enseñaste que llorar no es una debilidad, sino parte del camino. También me enseñaste a aferrarme a Dios, a tener paciencia y a confiar en que, incluso en los momentos más oscuros, Él siempre tiene un plan mejor.</p>
+                    </div>
+                </div>
+                <div class="timeline-item right reveal">
+                    <div class="timeline-content glass">
+                        <h3>Soñar en grande 🌟<br>2020–2026 </h3>
+                        <p>En estos años empecé a crecer y a alcanzar metas que muchas personas jamás imaginarían para mí, pero tú sí.
+
+Siempre me hiciste creer que eran posibles. Me enseñaste que, si uno quiere lograr cosas grandes, primero tiene que atreverse a soñar en grande. Me enseñaste que el único límite es el que uno mismo se impone.
+
+Gracias por impulsarme cuando dudaba, por celebrar cada logro como si fuera tuyo y por nunca dejar de creer en mí.
+</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="final-letter-section" class="section-padding content-section">
+            <div class="final-paper glass reveal" id="final-paper">
+                <p id="typewriter-text-2" class="final-typewriter-target"></p>
+                <button id="retry-btn" class="btn-premium hidden" style="margin-top: 2rem; margin-left: auto; margin-right: auto;">Volver a leer</button>
+            </div>
+        </section>
+
+    </main>
+
+    <button id="scroll-to-top" class="btn-round scroll-top-hidden" aria-label="Volver arriba">↑</button>
+
+</body>
+</html>
